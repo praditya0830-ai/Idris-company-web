@@ -50,6 +50,9 @@ class Handler(BaseHTTPRequestHandler):
             if u.path in ("/", "/index.html"):
                 with open(os.path.join(HERE, "index.html"), "rb") as fh:
                     return self._send(200, fh.read(), "text/html; charset=utf-8")
+            if u.path == "/privacy.html":
+                with open(os.path.join(HERE, "privacy.html"), "rb") as fh:
+                    return self._send(200, fh.read(), "text/html; charset=utf-8")
             if u.path.startswith("/assets/"):
                 rel = os.path.normpath(u.path[len("/assets/"):])
                 if rel.startswith("..") or os.path.isabs(rel):
