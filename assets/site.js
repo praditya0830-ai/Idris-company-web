@@ -14,6 +14,17 @@
     if (e.target.tagName === 'A') { drawer.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
   });
 
+  /* ---------- 29 Dec 2026: "Apply for Design Partner" opens the form with the partner answer already "yes" ---------- */
+  function preselectPartner(v) {
+    var sel = $('#f-partner'); if (!sel) return;
+    sel.value = v || 'yes';
+    try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) { /* old browser */ }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-partner]'), function (a) {
+    a.addEventListener('click', function () { preselectPartner(a.getAttribute('data-partner')); });
+  });
+  if (/[?&]partner=(yes|maybe)\b/.test(location.search) || location.hash === '#apply') preselectPartner((location.search.match(/[?&]partner=(yes|maybe)/) || [0, 'yes'])[1]);
+
   /* ---------- hero form: hand over to the full form ---------- */
   var heroForm = $('#heroForm'), heroEmail = $('#heroEmail'), heroErr = $('#heroErr');
   heroForm.addEventListener('submit', function (e) {
