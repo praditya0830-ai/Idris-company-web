@@ -30,6 +30,8 @@
       <a href="#capabilities">Capabilities</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <!-- 29 Dec 2026: sign-in opens the Studio's account panel (Clerk); it is shown there once accounts are switched on -->
+    <a class="btn btn-ghost btn-sm" id="navSignIn" href="https://praditya0830-ai.github.io/Idris-studio/?signin=1" rel="noopener">Sign in</a>
     <a class="btn btn-ghost btn-sm" href="#waitlist">Join Waitlist <span aria-hidden="true">→</span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">☰</button>
   </div>
@@ -39,6 +41,7 @@
       <a href="#partners">Design Partners</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#faq">FAQ</a>
+      <a href="https://praditya0830-ai.github.io/Idris-studio/?signin=1" rel="noopener" id="drawerSignIn">Sign in</a>
     </div>
   </div>
 </header>
@@ -279,7 +282,7 @@
           <h2 id="partner-h">Build the Future of Engineering With Us.</h2>
           <p>We are selecting <b>10 forward-thinking companies</b> to be our exclusive Design Partners. Get custom solver integrations, direct access to the core team, and early feature influence.</p>
         </div>
-        <a class="btn btn-violet" href="#waitlist">Apply for Design Partner <span aria-hidden="true">→</span></a>
+        <a class="btn btn-violet" href="#waitlist" data-partner="yes" id="applyPartner">Apply for Design Partner <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
